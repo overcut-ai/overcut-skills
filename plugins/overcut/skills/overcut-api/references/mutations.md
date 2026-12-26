@@ -4,7 +4,7 @@ The token can mutate anything its owner's permissions allow. **Always confirm wi
 
 Mutation names and argument *shapes* below are verified against the schema; the exact fields inside each `*Input` type vary, so when building a create/update payload, ask the user for the fields they want to set rather than guessing required ones.
 
-**Getting exact input shapes.** Introspection works for authenticated callers (send your bearer token; anonymous requests are refused). List a create input's fields directly instead of guessing:
+**Getting exact input shapes.** Introspection works for authenticated callers, production included (send your bearer token; anonymous requests are refused). List a create input's fields directly instead of guessing:
 
 ```graphql
 query { __type(name: "AgentCreateInput") {
