@@ -47,7 +47,7 @@ scripts/overcut-gql.sh -f query.graphql -v '{"id":"<workflow-id>"}'
 
 The script POSTs to `$OVERCUT_API_URL`, attaches the bearer token, pretty-prints the JSON response, and returns a non-zero exit code if the response contains a GraphQL `errors` array. See raw-curl form and flags in `references/queries.md`.
 
-> Schema introspection is disabled on the **production** endpoint - rely on the documented operations in the reference files there. On non-prod endpoints (staging / self-hosted) introspection is often enabled; when it is, you can use `__type(name: "...")` to read exact input/field shapes instead of guessing (see `mutations.md`).
+> Schema introspection works for **authenticated** callers, on Overcut Cloud (production included) as elsewhere: send the same bearer token and `__type(name: "...")` returns the exact input / field shapes (see `mutations.md`). Anonymous introspection is refused ("Reading the schema requires authentication"). When you are not sure of an argument or a return shape, introspect instead of guessing: a wrong guess costs a failed call. Some self-hosted installations turn introspection off entirely; there, rely on the reference files.
 
 ## 4. Explore (read)
 

@@ -4,7 +4,7 @@ The token can mutate anything its owner's permissions allow. **Always confirm wi
 
 Mutation names and argument *shapes* below are verified against the schema; the exact fields inside each `*Input` type vary, so when building a create/update payload, ask the user for the fields they want to set rather than guessing required ones.
 
-**Getting exact input shapes.** Introspection is disabled on the **production** endpoint, but is often enabled on non-prod (staging / self-hosted) endpoints. When it's available, list a create input's fields directly instead of guessing:
+**Getting exact input shapes.** Introspection works for authenticated callers, production included (send your bearer token; anonymous requests are refused). List a create input's fields directly instead of guessing:
 
 ```graphql
 query { __type(name: "AgentCreateInput") {
@@ -12,7 +12,7 @@ query { __type(name: "AgentCreateInput") {
 } }
 ```
 
-When introspection is off, **mirror a live entity** in the same account: read an existing similar `agent` / `workflow` and copy its structure. This matters most for workflows - the input shape gives you field *names*, but only a real example gives you valid `action` strings (e.g. `agent.run`), the `params` contract (e.g. `{ agentId, agentEngine: "overcut" }`), the entry-step convention (`flow: [{ from: "", to: "<stepId>" }]`), and valid trigger `event` enum values.
+When introspection is off (some self-hosted installations turn it off), **mirror a live entity** in the same account: read an existing similar `agent` / `workflow` and copy its structure. This matters most for workflows - the input shape gives you field *names*, but only a real example gives you valid `action` strings (e.g. `agent.run`), the `params` contract (e.g. `{ agentId, agentEngine: "overcut" }`), the entry-step convention (`flow: [{ from: "", to: "<stepId>" }]`), and valid trigger `event` enum values.
 
 **Two `*Input` shapes that are stable and easy to get wrong:**
 - `project` on `createAgent` / `createWorkflow` is a **connect wrapper**, not a bare id: `project: { connect: { id: $pid } }`.
@@ -79,7 +79,7 @@ mutation ($wid: String!, $rid: String!) {
 
 # Commit the draft (ONLY after user confirmation)
 mutation ($wid: String!) {
-  commitWorkflow(data: { workflowId: $wid, commitMessage: "..." }) {
+  commitWorkflow(data: { workflowId: $wid, message: "..." }) {
     id currentVersionId hasUnpublishedChanges
   }
 }
