@@ -178,7 +178,7 @@ Same safety rules as workflows (`mutations.md`): create/update touch the **draft
 | Mutation | Args | Notes |
 |---|---|---|
 | `createOrchestration` | `data: OrchestrationCreateInput!` | new draft in a project |
-| `updateOrchestration` | `data: OrchestrationUpdateInput!, where: { id }` | edits the **draft** |
+| `updateOrchestration` | `data: OrchestrationUpdateInput!, where: { id }` | edits the **draft**; returns `UpdateOrchestrationResult` (`{ validationErrors validationWarnings orchestration { id hasUnpublishedChanges } }`), not an `Orchestration` |
 | `commitOrchestration` | `data: CommitOrchestrationInput!` | snapshot draft -> live version. **Confirm first.** |
 | `discardOrchestrationChanges` | `data: DiscardOrchestrationChangesInput!` | reset draft to committed. **Destructive - confirm.** |
 | `restoreOrchestrationVersion` | `data: RestoreOrchestrationVersionInput!` | load an old version into the draft |

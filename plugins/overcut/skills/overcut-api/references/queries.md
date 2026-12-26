@@ -20,6 +20,7 @@ Conventions used by the schema:
 - `where: WhereUniqueInput!` always means `{ id: String! }` - the single-entity lookups.
 - `StringFilter` supports `{ equals, contains, startsWith, endsWith, in, not, mode }`.
 - `DateTimeFilter` supports `{ equals, gte, lte, gt, lt }`.
+- Not every list query uses filters. `workflowRuns` takes **plain values**: `where: { projectId: $pid, workflowId: "<id>", status: Failed }`. `projectId` is required there (without it the query is Forbidden), and `orderBy` has `startedAt` / `endedAt` / `triggeredAt`, no `createdAt`. Run lookups by id use `workflowRun(where: { id })`.
 - List queries that take `where`/`orderBy`/`skip`/`take` are paginated; default to a `take` of 20-50.
 
 ---
